@@ -1,0 +1,28 @@
+{
+  "SG-01": [
+    "success"
+  ],
+  "SG-02": [
+    "success"
+  ],
+  "SG-03": [
+    "success"
+  ],
+  "SG-04": [
+    "success"
+  ],
+  "SG-05": [
+    "success"
+  ],
+  "SG-06": [
+    "success"
+  ],
+  "SG-07": [
+    "success"
+  ],
+  "SG-08": [
+    "503",
+    "timeout",
+    "success"
+  ]
+}

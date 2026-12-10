@@ -1,0 +1,82 @@
+{
+  "scenario_id": "SG-03",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-03",
+      "po_id": "PO-1003",
+      "line_id": "PO-1003-1",
+      "shipment_id": "SHIP-03",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "PCB-03",
+      "ordered_qty": 1000,
+      "unit_price_inr": "20000",
+      "order_value_inr": "20000000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-03",
+      "po_id": "PO-X03",
+      "line_id": "PO-X03-1",
+      "shipment_id": "UNRELATED-SG-03",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "UNRELATED-SG-03",
+      "ordered_qty": 10,
+      "unit_price_inr": "100",
+      "order_value_inr": "1000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-03",
+      "warehouse_id": "WH-01",
+      "sku": "PCB-03",
+      "on_hand_qty": 0,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-03",
+      "vendor_id": "V-301",
+      "vendor_name": "Backup Vendor V-301",
+      "sku": "PCB-03",
+      "available_qty": 1000,
+      "unit_price_inr": "20400",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-03",
+      "vendor_id": "V-302",
+      "vendor_name": "Backup Vendor V-302",
+      "sku": "PCB-03",
+      "available_qty": 1000,
+      "unit_price_inr": "20300",
+      "lead_time_days": 5,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-03",
+      "vendor_id": "V-303",
+      "vendor_name": "Backup Vendor V-303",
+      "sku": "PCB-03",
+      "available_qty": 1200,
+      "unit_price_inr": "20600",
+      "lead_time_days": 3,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

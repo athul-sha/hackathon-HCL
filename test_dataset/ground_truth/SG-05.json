@@ -1,0 +1,88 @@
+{
+  "scenario_id": "SG-05",
+  "expected_extraction": {
+    "supplier_id": "SUP-B",
+    "shipment_id": "SHIP-05",
+    "delay_days": 7,
+    "cause": "government-confirmed port closure",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-22",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0
+  },
+  "status": "PAUSED_HITL_REQUIRED",
+  "confidence_score": 0.8,
+  "affected_pos": [
+    "PO-1005"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "120000.00",
+    "backup_cost": "18000.00",
+    "total_exposure": "138000.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-1005",
+        "sku": "SNS-05",
+        "vendor_id": "V-501",
+        "quantity": 90,
+        "unit_price_inr": "7200",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "18000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_B_Beacon_Industrial.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 1 calendar day, liquidated damages are INR 25,000 per chargeable calendar day per affected purchase order line, capped at INR 120,000 per line."
+    },
+    {
+      "doc_name": "MSA_B_Beacon_Industrial.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "Only a government-mandated shutdown of the supplier manufacturing plant or a natural disaster at that plant qualifies, provided official evidence is supplied and notice is given within 24 hours of the event. Verified days covered by a qualifying event are exempt. Port closures, port congestion, carrier breakdown and supplier staffing shortages do not qualify."
+    }
+  ],
+  "conflict_alerts": [
+    {
+      "field": "delay_days",
+      "older_source_id": "SG-05-SRC-1",
+      "older_value": 2,
+      "selected_source_id": "SG-05-SRC-2",
+      "selected_value": 7,
+      "resolution": "newer official authority overrides older supplier estimate"
+    }
+  ],
+  "line_details": [
+    {
+      "po_id": "PO-1005",
+      "line_id": "PO-1005-1",
+      "order_value_inr": "700000",
+      "delay_days": 7,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 1,
+      "chargeable_days": 6,
+      "raw_penalty_inr": "150000.00",
+      "penalty_cap_inr": "120000.00",
+      "base_penalty_inr": "120000.00",
+      "available_warehouse_qty": 10,
+      "backup_required_qty": 90,
+      "backup_gross_cost_inr": "648000.00",
+      "backup_cost_inr": "18000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": true,
+    "status_after_authorized_approval": "COMPLETED",
+    "approval_reuses_saved_extraction": true
+  }
+}

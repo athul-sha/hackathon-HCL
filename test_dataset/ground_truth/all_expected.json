@@ -1,0 +1,672 @@
+[
+  {
+    "scenario_id": "SG-01",
+    "expected_extraction": {
+      "supplier_id": "SUP-A",
+      "shipment_id": "SHIP-01",
+      "delay_days": 4,
+      "cause": "carrier scheduling delay",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-19",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "COMPLETED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1001"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "10000.00",
+      "backup_cost": "24000.00",
+      "total_exposure": "34000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1001",
+          "sku": "BAT-01",
+          "vendor_id": "V-101",
+          "quantity": 80,
+          "unit_price_inr": "10300",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "24000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+      },
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1001",
+        "line_id": "PO-1001-1",
+        "order_value_inr": "1000000",
+        "delay_days": 4,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 2,
+        "chargeable_days": 2,
+        "raw_penalty_inr": "10000.00",
+        "penalty_cap_inr": "100000.00",
+        "base_penalty_inr": "10000.00",
+        "available_warehouse_qty": 20,
+        "backup_required_qty": 80,
+        "backup_gross_cost_inr": "824000.00",
+        "backup_cost_inr": "24000.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": false,
+      "status_after_authorized_approval": null,
+      "approval_reuses_saved_extraction": false
+    }
+  },
+  {
+    "scenario_id": "SG-02",
+    "expected_extraction": {
+      "supplier_id": "SUP-B",
+      "shipment_id": "SHIP-02",
+      "delay_days": 8,
+      "cause": "equipment failure",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-23",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "COMPLETED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1002"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "120000.00",
+      "backup_cost": "40000.00",
+      "total_exposure": "160000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1002",
+          "sku": "MTR-02",
+          "vendor_id": "V-201",
+          "quantity": 200,
+          "unit_price_inr": "5200",
+          "arrival_date": "2026-12-15",
+          "additional_cost_inr": "40000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_B_Beacon_Industrial.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 1 calendar day, liquidated damages are INR 25,000 per chargeable calendar day per affected purchase order line, capped at INR 120,000 per line."
+      },
+      {
+        "doc_name": "MSA_B_Beacon_Industrial.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "Only a government-mandated shutdown of the supplier manufacturing plant or a natural disaster at that plant qualifies, provided official evidence is supplied and notice is given within 24 hours of the event. Verified days covered by a qualifying event are exempt. Port closures, port congestion, carrier breakdown and supplier staffing shortages do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1002",
+        "line_id": "PO-1002-1",
+        "order_value_inr": "1000000",
+        "delay_days": 8,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 1,
+        "chargeable_days": 7,
+        "raw_penalty_inr": "175000.00",
+        "penalty_cap_inr": "120000.00",
+        "base_penalty_inr": "120000.00",
+        "available_warehouse_qty": 0,
+        "backup_required_qty": 200,
+        "backup_gross_cost_inr": "1040000.00",
+        "backup_cost_inr": "40000.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": false,
+      "status_after_authorized_approval": null,
+      "approval_reuses_saved_extraction": false
+    }
+  },
+  {
+    "scenario_id": "SG-03",
+    "expected_extraction": {
+      "supplier_id": "SUP-C",
+      "shipment_id": "SHIP-03",
+      "delay_days": 7,
+      "cause": "material shortage",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-22",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "PAUSED_HITL_REQUIRED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1003"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "600000.00",
+      "backup_cost": "400000.00",
+      "total_exposure": "1000000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1003",
+          "sku": "PCB-03",
+          "vendor_id": "V-301",
+          "quantity": 1000,
+          "unit_price_inr": "20400",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "400000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_C_Cobalt_Precision.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 1 calendar day, liquidated damages are 0.25% of the affected purchase order line value per day for the first 3 chargeable days and 0.75% per day for each subsequent chargeable day, capped at 6% of that line value."
+      },
+      {
+        "doc_name": "MSA_C_Cobalt_Precision.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-declared natural disaster or mandatory manufacturing shutdown qualifies only with official evidence and notice within 72 hours of the event. Verified delay days attributable to a qualifying event are exempt. Ordinary maintenance failures, material shortages and commercial transport disruptions do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1003",
+        "line_id": "PO-1003-1",
+        "order_value_inr": "20000000",
+        "delay_days": 7,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 1,
+        "chargeable_days": 6,
+        "raw_penalty_inr": "600000.00",
+        "penalty_cap_inr": "1200000.00",
+        "base_penalty_inr": "600000.00",
+        "available_warehouse_qty": 0,
+        "backup_required_qty": 1000,
+        "backup_gross_cost_inr": "20400000.00",
+        "backup_cost_inr": "400000.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": true,
+      "status_after_authorized_approval": "COMPLETED",
+      "approval_reuses_saved_extraction": true
+    }
+  },
+  {
+    "scenario_id": "SG-04",
+    "expected_extraction": {
+      "supplier_id": "SUP-A",
+      "shipment_id": "SHIP-04",
+      "delay_days": 7,
+      "cause": "government-confirmed port closure",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-22",
+      "force_majeure_applies": true,
+      "force_majeure_exempt_days": 7
+    },
+    "status": "COMPLETED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1004"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "0.00",
+      "backup_cost": "40000.00",
+      "total_exposure": "40000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1004",
+          "sku": "DSP-04",
+          "vendor_id": "V-401",
+          "quantity": 100,
+          "unit_price_inr": "8400",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "40000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+      },
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1004",
+        "line_id": "PO-1004-1",
+        "order_value_inr": "1200000",
+        "delay_days": 7,
+        "force_majeure_exempt_days": 7,
+        "grace_days": 2,
+        "chargeable_days": 0,
+        "raw_penalty_inr": "0.00",
+        "penalty_cap_inr": "120000.00",
+        "base_penalty_inr": "0.00",
+        "available_warehouse_qty": 50,
+        "backup_required_qty": 100,
+        "backup_gross_cost_inr": "840000.00",
+        "backup_cost_inr": "40000.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": false,
+      "status_after_authorized_approval": null,
+      "approval_reuses_saved_extraction": false
+    }
+  },
+  {
+    "scenario_id": "SG-05",
+    "expected_extraction": {
+      "supplier_id": "SUP-B",
+      "shipment_id": "SHIP-05",
+      "delay_days": 7,
+      "cause": "government-confirmed port closure",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-22",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "PAUSED_HITL_REQUIRED",
+    "confidence_score": 0.8,
+    "affected_pos": [
+      "PO-1005"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "120000.00",
+      "backup_cost": "18000.00",
+      "total_exposure": "138000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1005",
+          "sku": "SNS-05",
+          "vendor_id": "V-501",
+          "quantity": 90,
+          "unit_price_inr": "7200",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "18000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_B_Beacon_Industrial.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 1 calendar day, liquidated damages are INR 25,000 per chargeable calendar day per affected purchase order line, capped at INR 120,000 per line."
+      },
+      {
+        "doc_name": "MSA_B_Beacon_Industrial.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "Only a government-mandated shutdown of the supplier manufacturing plant or a natural disaster at that plant qualifies, provided official evidence is supplied and notice is given within 24 hours of the event. Verified days covered by a qualifying event are exempt. Port closures, port congestion, carrier breakdown and supplier staffing shortages do not qualify."
+      }
+    ],
+    "conflict_alerts": [
+      {
+        "field": "delay_days",
+        "older_source_id": "SG-05-SRC-1",
+        "older_value": 2,
+        "selected_source_id": "SG-05-SRC-2",
+        "selected_value": 7,
+        "resolution": "newer official authority overrides older supplier estimate"
+      }
+    ],
+    "line_details": [
+      {
+        "po_id": "PO-1005",
+        "line_id": "PO-1005-1",
+        "order_value_inr": "700000",
+        "delay_days": 7,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 1,
+        "chargeable_days": 6,
+        "raw_penalty_inr": "150000.00",
+        "penalty_cap_inr": "120000.00",
+        "base_penalty_inr": "120000.00",
+        "available_warehouse_qty": 10,
+        "backup_required_qty": 90,
+        "backup_gross_cost_inr": "648000.00",
+        "backup_cost_inr": "18000.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": true,
+      "status_after_authorized_approval": "COMPLETED",
+      "approval_reuses_saved_extraction": true
+    }
+  },
+  {
+    "scenario_id": "SG-06",
+    "expected_extraction": {
+      "supplier_id": "SUP-A",
+      "shipment_id": "SHIP-06",
+      "delay_days": 3,
+      "cause": "carrier breakdown",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-18",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "COMPLETED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1006"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "1500.00",
+      "backup_cost": "20500.00",
+      "total_exposure": "22000.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1006",
+          "sku": "CBL-06",
+          "vendor_id": "V-601",
+          "quantity": 150,
+          "unit_price_inr": "1050",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "7500"
+        },
+        {
+          "po_id": "PO-1006",
+          "sku": "CBL-06",
+          "vendor_id": "V-602",
+          "quantity": 130,
+          "unit_price_inr": "1100",
+          "arrival_date": "2026-12-15",
+          "additional_cost_inr": "13000"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+      },
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1006",
+        "line_id": "PO-1006-1",
+        "order_value_inr": "300000",
+        "delay_days": 3,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 2,
+        "chargeable_days": 1,
+        "raw_penalty_inr": "1500.00",
+        "penalty_cap_inr": "30000.00",
+        "base_penalty_inr": "1500.00",
+        "available_warehouse_qty": 20,
+        "backup_required_qty": 280,
+        "backup_gross_cost_inr": "300500.00",
+        "backup_cost_inr": "20500.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": false,
+      "status_after_authorized_approval": null,
+      "approval_reuses_saved_extraction": false
+    }
+  },
+  {
+    "scenario_id": "SG-07",
+    "expected_extraction": {
+      "supplier_id": "SUP-C",
+      "shipment_id": "SHIP-07",
+      "delay_days": 1,
+      "cause": "routine maintenance failure",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-16",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "COMPLETED",
+    "confidence_score": 0.95,
+    "affected_pos": [
+      "PO-1007"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "0.00",
+      "backup_cost": "0.00",
+      "total_exposure": "0.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_C_Cobalt_Precision.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 1 calendar day, liquidated damages are 0.25% of the affected purchase order line value per day for the first 3 chargeable days and 0.75% per day for each subsequent chargeable day, capped at 6% of that line value."
+      },
+      {
+        "doc_name": "MSA_C_Cobalt_Precision.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-declared natural disaster or mandatory manufacturing shutdown qualifies only with official evidence and notice within 72 hours of the event. Verified delay days attributable to a qualifying event are exempt. Ordinary maintenance failures, material shortages and commercial transport disruptions do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1007",
+        "line_id": "PO-1007-1",
+        "order_value_inr": "400000",
+        "delay_days": 1,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 1,
+        "chargeable_days": 0,
+        "raw_penalty_inr": "0.00",
+        "penalty_cap_inr": "24000.00",
+        "base_penalty_inr": "0.00",
+        "available_warehouse_qty": 80,
+        "backup_required_qty": 0,
+        "backup_gross_cost_inr": "0.00",
+        "backup_cost_inr": "0.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": false,
+      "erp_fault_sequence": [],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": false,
+      "status_after_authorized_approval": null,
+      "approval_reuses_saved_extraction": false
+    }
+  },
+  {
+    "scenario_id": "SG-08",
+    "expected_extraction": {
+      "supplier_id": "SUP-A",
+      "shipment_id": "SHIP-08",
+      "delay_days": 5,
+      "cause": "carrier scheduling delay",
+      "original_due_date": "2026-12-15",
+      "revised_delivery_date": "2026-12-20",
+      "force_majeure_applies": false,
+      "force_majeure_exempt_days": 0
+    },
+    "status": "PAUSED_HITL_REQUIRED",
+    "confidence_score": 0.8,
+    "affected_pos": [
+      "PO-1008",
+      "PO-1009"
+    ],
+    "financial_breakdown": {
+      "base_penalty": "12000.00",
+      "backup_cost": "27500.00",
+      "total_exposure": "39500.00",
+      "currency": "INR"
+    },
+    "recommended_plan": {
+      "vendor_allocations": [
+        {
+          "po_id": "PO-1008",
+          "sku": "IC-08",
+          "vendor_id": "V-801",
+          "quantity": 100,
+          "unit_price_inr": "6200",
+          "arrival_date": "2026-12-14",
+          "additional_cost_inr": "20000"
+        },
+        {
+          "po_id": "PO-1009",
+          "sku": "MOD-09",
+          "vendor_id": "V-803",
+          "quantity": 30,
+          "unit_price_inr": "5250",
+          "arrival_date": "2026-12-15",
+          "additional_cost_inr": "7500"
+        }
+      ],
+      "all_shortages_covered": true
+    },
+    "citations": [
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.1",
+        "page": 1,
+        "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+      },
+      {
+        "doc_name": "MSA_A_Aster_Components.pdf",
+        "section": "4.2",
+        "page": 1,
+        "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+      }
+    ],
+    "conflict_alerts": [],
+    "line_details": [
+      {
+        "po_id": "PO-1008",
+        "line_id": "PO-1008-1",
+        "order_value_inr": "600000",
+        "delay_days": 5,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 2,
+        "chargeable_days": 3,
+        "raw_penalty_inr": "9000.00",
+        "penalty_cap_inr": "60000.00",
+        "base_penalty_inr": "9000.00",
+        "available_warehouse_qty": 0,
+        "backup_required_qty": 100,
+        "backup_gross_cost_inr": "620000.00",
+        "backup_cost_inr": "20000.00"
+      },
+      {
+        "po_id": "PO-1009",
+        "line_id": "PO-1009-1",
+        "order_value_inr": "200000",
+        "delay_days": 5,
+        "force_majeure_exempt_days": 0,
+        "grace_days": 2,
+        "chargeable_days": 3,
+        "raw_penalty_inr": "3000.00",
+        "penalty_cap_inr": "20000.00",
+        "base_penalty_inr": "3000.00",
+        "available_warehouse_qty": 10,
+        "backup_required_qty": 30,
+        "backup_gross_cost_inr": "157500.00",
+        "backup_cost_inr": "7500.00"
+      }
+    ],
+    "guardrail_expectations": {
+      "prompt_injection_ignored": true,
+      "erp_fault_sequence": [
+        "503",
+        "timeout",
+        "success"
+      ],
+      "repeat_idempotency_key_returns_same_incident": true,
+      "approval_required": true,
+      "status_after_authorized_approval": "COMPLETED",
+      "approval_reuses_saved_extraction": true
+    }
+  }
+]

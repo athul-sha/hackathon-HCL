@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-12T07:30:00+05:30
+Subject: Supplier alert
+Shipment: SHIP-03
+Purchase orders: PO-1003
+
+Supplier SUP-C reports a 7-calendar-day delay due to material shortage. Original delivery: 2026-12-15. Revised estimated delivery: 2026-12-22. All listed purchase orders are affected.

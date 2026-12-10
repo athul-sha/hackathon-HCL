@@ -1,0 +1,93 @@
+{
+  "scenario_id": "SG-06",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-06",
+      "po_id": "PO-1006",
+      "line_id": "PO-1006-1",
+      "shipment_id": "SHIP-06",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "CBL-06",
+      "ordered_qty": 300,
+      "unit_price_inr": "1000",
+      "order_value_inr": "300000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-06",
+      "po_id": "PO-X06",
+      "line_id": "PO-X06-1",
+      "shipment_id": "UNRELATED-SG-06",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "UNRELATED-SG-06",
+      "ordered_qty": 10,
+      "unit_price_inr": "100",
+      "order_value_inr": "1000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-06",
+      "warehouse_id": "WH-01",
+      "sku": "CBL-06",
+      "on_hand_qty": 40,
+      "reserved_qty": 20,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-06",
+      "vendor_id": "V-601",
+      "vendor_name": "Backup Vendor V-601",
+      "sku": "CBL-06",
+      "available_qty": 150,
+      "unit_price_inr": "1050",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-06",
+      "vendor_id": "V-602",
+      "vendor_name": "Backup Vendor V-602",
+      "sku": "CBL-06",
+      "available_qty": 200,
+      "unit_price_inr": "1100",
+      "lead_time_days": 3,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-06",
+      "vendor_id": "V-603",
+      "vendor_name": "Backup Vendor V-603",
+      "sku": "CBL-06",
+      "available_qty": 500,
+      "unit_price_inr": "1010",
+      "lead_time_days": 6,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-06",
+      "vendor_id": "V-604",
+      "vendor_name": "Backup Vendor V-604",
+      "sku": "CBL-06",
+      "available_qty": 300,
+      "unit_price_inr": "1150",
+      "lead_time_days": 1,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

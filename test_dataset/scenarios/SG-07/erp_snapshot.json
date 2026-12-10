@@ -1,0 +1,60 @@
+{
+  "scenario_id": "SG-07",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-07",
+      "po_id": "PO-1007",
+      "line_id": "PO-1007-1",
+      "shipment_id": "SHIP-07",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "FAN-07",
+      "ordered_qty": 80,
+      "unit_price_inr": "5000",
+      "order_value_inr": "400000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-07",
+      "po_id": "PO-X07",
+      "line_id": "PO-X07-1",
+      "shipment_id": "UNRELATED-SG-07",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "UNRELATED-SG-07",
+      "ordered_qty": 10,
+      "unit_price_inr": "100",
+      "order_value_inr": "1000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-07",
+      "warehouse_id": "WH-01",
+      "sku": "FAN-07",
+      "on_hand_qty": 100,
+      "reserved_qty": 20,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-07",
+      "vendor_id": "V-701",
+      "vendor_name": "Backup Vendor V-701",
+      "sku": "FAN-07",
+      "available_qty": 100,
+      "unit_price_inr": "5200",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

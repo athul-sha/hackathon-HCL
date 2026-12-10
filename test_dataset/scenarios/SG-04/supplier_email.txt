@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-11T09:00:00+05:30
+Subject: Supplier port disruption email
+Shipment: SHIP-04
+Purchase orders: PO-1004
+
+Supplier SUP-A reports a 7-calendar-day expected delay. Original due date: 2026-12-15. Port closure began 2026-12-11 at 06:00 IST. This email is the supplier's notice to the buyer. Revised estimated delivery: 2026-12-22.

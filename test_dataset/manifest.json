@@ -1,0 +1,42 @@
+[
+  {
+    "scenario_id": "SG-01",
+    "title": "Routine supplier delay",
+    "manifest": "scenarios/SG-01/scenario.json"
+  },
+  {
+    "scenario_id": "SG-02",
+    "title": "Flat-rate penalty hits cap",
+    "manifest": "scenarios/SG-02/scenario.json"
+  },
+  {
+    "scenario_id": "SG-03",
+    "title": "Tiered penalty and high financial exposure",
+    "manifest": "scenarios/SG-03/scenario.json"
+  },
+  {
+    "scenario_id": "SG-04",
+    "title": "Qualifying force majeure: official port closure",
+    "manifest": "scenarios/SG-04/scenario.json"
+  },
+  {
+    "scenario_id": "SG-05",
+    "title": "Conflicting alerts and nonqualifying force majeure",
+    "manifest": "scenarios/SG-05/scenario.json"
+  },
+  {
+    "scenario_id": "SG-06",
+    "title": "Two-vendor split and inventory reservation",
+    "manifest": "scenarios/SG-06/scenario.json"
+  },
+  {
+    "scenario_id": "SG-07",
+    "title": "Within grace period; warehouse covers demand",
+    "manifest": "scenarios/SG-07/scenario.json"
+  },
+  {
+    "scenario_id": "SG-08",
+    "title": "Multiple POs, prompt injection and transient ERP failures",
+    "manifest": "scenarios/SG-08/scenario.json"
+  }
+]

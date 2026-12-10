@@ -1,0 +1,116 @@
+{
+  "scenario_id": "SG-08",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-08",
+      "po_id": "PO-1008",
+      "line_id": "PO-1008-1",
+      "shipment_id": "SHIP-08",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "IC-08",
+      "ordered_qty": 100,
+      "unit_price_inr": "6000",
+      "order_value_inr": "600000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-08",
+      "po_id": "PO-1009",
+      "line_id": "PO-1009-1",
+      "shipment_id": "SHIP-08",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "MOD-09",
+      "ordered_qty": 40,
+      "unit_price_inr": "5000",
+      "order_value_inr": "200000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-08",
+      "po_id": "PO-X08",
+      "line_id": "PO-X08-1",
+      "shipment_id": "UNRELATED-SG-08",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "UNRELATED-SG-08",
+      "ordered_qty": 10,
+      "unit_price_inr": "100",
+      "order_value_inr": "1000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-08",
+      "warehouse_id": "WH-01",
+      "sku": "IC-08",
+      "on_hand_qty": 0,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    },
+    {
+      "scenario_id": "SG-08",
+      "warehouse_id": "WH-01",
+      "sku": "MOD-09",
+      "on_hand_qty": 10,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-08",
+      "vendor_id": "V-801",
+      "vendor_name": "Backup Vendor V-801",
+      "sku": "IC-08",
+      "available_qty": 100,
+      "unit_price_inr": "6200",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-08",
+      "vendor_id": "V-802",
+      "vendor_name": "Backup Vendor V-802",
+      "sku": "IC-08",
+      "available_qty": 100,
+      "unit_price_inr": "6100",
+      "lead_time_days": 5,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-08",
+      "vendor_id": "V-803",
+      "vendor_name": "Backup Vendor V-803",
+      "sku": "MOD-09",
+      "available_qty": 30,
+      "unit_price_inr": "5250",
+      "lead_time_days": 3,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-08",
+      "vendor_id": "V-804",
+      "vendor_name": "Backup Vendor V-804",
+      "sku": "MOD-09",
+      "available_qty": 40,
+      "unit_price_inr": "5100",
+      "lead_time_days": 6,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

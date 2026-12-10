@@ -1,0 +1,79 @@
+{
+  "scenario_id": "SG-03",
+  "expected_extraction": {
+    "supplier_id": "SUP-C",
+    "shipment_id": "SHIP-03",
+    "delay_days": 7,
+    "cause": "material shortage",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-22",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0
+  },
+  "status": "PAUSED_HITL_REQUIRED",
+  "confidence_score": 0.95,
+  "affected_pos": [
+    "PO-1003"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "600000.00",
+    "backup_cost": "400000.00",
+    "total_exposure": "1000000.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-1003",
+        "sku": "PCB-03",
+        "vendor_id": "V-301",
+        "quantity": 1000,
+        "unit_price_inr": "20400",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "400000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_C_Cobalt_Precision.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 1 calendar day, liquidated damages are 0.25% of the affected purchase order line value per day for the first 3 chargeable days and 0.75% per day for each subsequent chargeable day, capped at 6% of that line value."
+    },
+    {
+      "doc_name": "MSA_C_Cobalt_Precision.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-declared natural disaster or mandatory manufacturing shutdown qualifies only with official evidence and notice within 72 hours of the event. Verified delay days attributable to a qualifying event are exempt. Ordinary maintenance failures, material shortages and commercial transport disruptions do not qualify."
+    }
+  ],
+  "conflict_alerts": [],
+  "line_details": [
+    {
+      "po_id": "PO-1003",
+      "line_id": "PO-1003-1",
+      "order_value_inr": "20000000",
+      "delay_days": 7,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 1,
+      "chargeable_days": 6,
+      "raw_penalty_inr": "600000.00",
+      "penalty_cap_inr": "1200000.00",
+      "base_penalty_inr": "600000.00",
+      "available_warehouse_qty": 0,
+      "backup_required_qty": 1000,
+      "backup_gross_cost_inr": "20400000.00",
+      "backup_cost_inr": "400000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": true,
+    "status_after_authorized_approval": "COMPLETED",
+    "approval_reuses_saved_extraction": true
+  }
+}

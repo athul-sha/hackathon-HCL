@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MSA-A-2026",
+    "supplier_id": "SUP-A",
+    "supplier_name": "Aster Components (fictional)",
+    "filename": "MSA_A_Aster_Components.pdf",
+    "penalty_section": "4.1",
+    "force_majeure_section": "4.2",
+    "calculation_section": "4.3",
+    "page": 1
+  },
+  {
+    "id": "MSA-B-2026",
+    "supplier_id": "SUP-B",
+    "supplier_name": "Beacon Industrial (fictional)",
+    "filename": "MSA_B_Beacon_Industrial.pdf",
+    "penalty_section": "4.1",
+    "force_majeure_section": "4.2",
+    "calculation_section": "4.3",
+    "page": 1
+  },
+  {
+    "id": "MSA-C-2026",
+    "supplier_id": "SUP-C",
+    "supplier_name": "Cobalt Precision (fictional)",
+    "filename": "MSA_C_Cobalt_Precision.pdf",
+    "penalty_section": "4.1",
+    "force_majeure_section": "4.2",
+    "calculation_section": "4.3",
+    "page": 1
+  }
+]

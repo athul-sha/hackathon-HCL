@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-12T08:00:00+05:30
+Subject: Shipment delay update
+Shipment: SHIP-07
+Purchase orders: PO-1007
+
+Supplier SUP-C reports a 1-calendar-day delay due to routine maintenance failure. Original delivery: 2026-12-15. Revised estimated delivery: 2026-12-16. All listed purchase orders are affected.

@@ -1,0 +1,28 @@
+{
+  "scenario_id": "SG-03",
+  "title": "Tiered penalty and high financial exposure",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-03-SRC-1",
+      "path": "supplier_email.txt",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T07:30:00+05:30",
+      "mime_type": "text/plain"
+    },
+    {
+      "source_id": "SG-03-SRC-2",
+      "path": "supplier_notice.pdf",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T08:00:00+05:30",
+      "mime_type": "application/pdf"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-03-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-03/snapshot",
+    "faults_enabled": false
+  }
+}
