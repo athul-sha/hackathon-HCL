@@ -1,0 +1,71 @@
+{
+  "scenario_id": "SG-15",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-15",
+      "po_id": "PO-2015",
+      "line_id": "PO-2015-1",
+      "shipment_id": "SHIP-15",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "GBX-15",
+      "ordered_qty": 50,
+      "unit_price_inr": "20000",
+      "order_value_inr": "1000000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-15",
+      "po_id": "PO-2150",
+      "line_id": "PO-2150-1",
+      "shipment_id": "SHIP-15B",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "GBX-15B",
+      "ordered_qty": 20,
+      "unit_price_inr": "6400",
+      "order_value_inr": "128000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-15",
+      "warehouse_id": "WH-01",
+      "sku": "GBX-15",
+      "on_hand_qty": 0,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-15",
+      "vendor_id": "V-1501",
+      "vendor_name": "Backup Vendor V-1501",
+      "sku": "GBX-15",
+      "available_qty": 50,
+      "unit_price_inr": "20500",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-15",
+      "vendor_id": "V-1502",
+      "vendor_name": "Backup Vendor V-1502",
+      "sku": "GBX-15",
+      "available_qty": 80,
+      "unit_price_inr": "20300",
+      "lead_time_days": 5,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

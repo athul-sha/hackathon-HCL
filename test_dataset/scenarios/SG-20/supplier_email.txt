@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-12T08:00:00+05:30
+Subject: Shipment delay update
+Shipment: SHIP-20
+Purchase orders: PO-2020
+
+Supplier SUP-D reports a 5-calendar-day delay due to carrier breakdown. Original delivery: 2026-12-15. Revised estimated delivery: 2026-12-20. All listed purchase orders are affected.

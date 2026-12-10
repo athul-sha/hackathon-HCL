@@ -24,5 +24,53 @@
     "503",
     "timeout",
     "success"
+  ],
+  "SG-09": [
+    "success"
+  ],
+  "SG-10": [
+    "success"
+  ],
+  "SG-11": [
+    "success"
+  ],
+  "SG-12": [
+    "success"
+  ],
+  "SG-13": [
+    "success"
+  ],
+  "SG-14": [
+    "success"
+  ],
+  "SG-15": [
+    "success"
+  ],
+  "SG-16": [
+    "success"
+  ],
+  "SG-17": [
+    "success"
+  ],
+  "SG-18": [
+    "success"
+  ],
+  "SG-19": [
+    "success"
+  ],
+  "SG-20": [
+    "success"
+  ],
+  "SG-21": [
+    "success"
+  ],
+  "SG-22": [
+    "503",
+    "503",
+    "503",
+    "503"
+  ],
+  "SG-23": [
+    "success"
   ]
 }

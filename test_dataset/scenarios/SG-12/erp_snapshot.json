@@ -1,0 +1,60 @@
+{
+  "scenario_id": "SG-12",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-12",
+      "po_id": "PO-2012",
+      "line_id": "PO-2012-1",
+      "shipment_id": "SHIP-12",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "CBL-12",
+      "ordered_qty": 60,
+      "unit_price_inr": "9000",
+      "order_value_inr": "540000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-12",
+      "po_id": "PO-2120",
+      "line_id": "PO-2120-1",
+      "shipment_id": "SHIP-12B",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "CBL-12B",
+      "ordered_qty": 90,
+      "unit_price_inr": "700",
+      "order_value_inr": "63000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-12",
+      "warehouse_id": "WH-01",
+      "sku": "CBL-12",
+      "on_hand_qty": 80,
+      "reserved_qty": 10,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-12",
+      "vendor_id": "V-1201",
+      "vendor_name": "Backup Vendor V-1201",
+      "sku": "CBL-12",
+      "available_qty": 100,
+      "unit_price_inr": "9300",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

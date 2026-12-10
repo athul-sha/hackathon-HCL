@@ -70,5 +70,133 @@
     "on_hand_qty": 10,
     "reserved_qty": 0,
     "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-09",
+    "warehouse_id": "WH-01",
+    "sku": "ASM-09",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-10",
+    "warehouse_id": "WH-01",
+    "sku": "ASM-10",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-11",
+    "warehouse_id": "WH-01",
+    "sku": "SNS-11",
+    "on_hand_qty": 10,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-12",
+    "warehouse_id": "WH-01",
+    "sku": "CBL-12",
+    "on_hand_qty": 80,
+    "reserved_qty": 10,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-13",
+    "warehouse_id": "WH-01",
+    "sku": "RLY-13",
+    "on_hand_qty": 20,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-14",
+    "warehouse_id": "WH-01",
+    "sku": "CNN-14",
+    "on_hand_qty": 10,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-15",
+    "warehouse_id": "WH-01",
+    "sku": "GBX-15",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-16",
+    "warehouse_id": "WH-01",
+    "sku": "SEN-16",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-17",
+    "warehouse_id": "WH-01",
+    "sku": "HSG-17",
+    "on_hand_qty": 5,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-18",
+    "warehouse_id": "WH-01",
+    "sku": "VLV-18",
+    "on_hand_qty": 10,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-18",
+    "warehouse_id": "WH-01",
+    "sku": "VLV-18B",
+    "on_hand_qty": 50,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-19",
+    "warehouse_id": "WH-01",
+    "sku": "PRS-19",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-20",
+    "warehouse_id": "WH-01",
+    "sku": "FST-20",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-21",
+    "warehouse_id": "WH-01",
+    "sku": "CTL-21",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-22",
+    "warehouse_id": "WH-01",
+    "sku": "FLT-22",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
+  },
+  {
+    "scenario_id": "SG-23",
+    "warehouse_id": "WH-01",
+    "sku": "MCU-23",
+    "on_hand_qty": 0,
+    "reserved_qty": 0,
+    "as_of": "2026-12-12"
   }
 ]

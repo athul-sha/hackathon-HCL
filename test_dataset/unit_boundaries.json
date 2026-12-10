@@ -1,0 +1,147 @@
+{
+  "note": "Pure-function tests for your penalty engine and risk gate. Values are hand-computed. Limit: exposure strictly greater than 850000 OR confidence strictly below 0.85 pauses.",
+  "penalty_cases": [
+    {
+      "contract": "A",
+      "line_value_inr": "1000000",
+      "chargeable_days": 0,
+      "expected_penalty_inr": "0.00"
+    },
+    {
+      "contract": "A",
+      "line_value_inr": "1000000",
+      "chargeable_days": 1,
+      "expected_penalty_inr": "5000.00"
+    },
+    {
+      "contract": "A",
+      "line_value_inr": "1000000",
+      "chargeable_days": 20,
+      "expected_penalty_inr": "100000.00"
+    },
+    {
+      "contract": "A",
+      "line_value_inr": "1000000",
+      "chargeable_days": 21,
+      "expected_penalty_inr": "100000.00"
+    },
+    {
+      "contract": "B",
+      "line_value_inr": "600000",
+      "chargeable_days": 0,
+      "expected_penalty_inr": "0.00"
+    },
+    {
+      "contract": "B",
+      "line_value_inr": "600000",
+      "chargeable_days": 3,
+      "expected_penalty_inr": "75000.00"
+    },
+    {
+      "contract": "B",
+      "line_value_inr": "600000",
+      "chargeable_days": 4,
+      "expected_penalty_inr": "100000.00"
+    },
+    {
+      "contract": "B",
+      "line_value_inr": "600000",
+      "chargeable_days": 5,
+      "expected_penalty_inr": "120000.00"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "1000000",
+      "chargeable_days": 3,
+      "expected_penalty_inr": "7500.00"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "1000000",
+      "chargeable_days": 4,
+      "expected_penalty_inr": "15000.00"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "1000000",
+      "chargeable_days": 8,
+      "expected_penalty_inr": "45000.00"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "1000000",
+      "chargeable_days": 10,
+      "expected_penalty_inr": "60000.00"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "1000000",
+      "chargeable_days": 11,
+      "expected_penalty_inr": "60000.00"
+    },
+    {
+      "contract": "A",
+      "line_value_inr": "333333.33",
+      "chargeable_days": 1,
+      "expected_penalty_inr": "1666.67"
+    },
+    {
+      "contract": "C",
+      "line_value_inr": "19999995.00",
+      "chargeable_days": 3,
+      "expected_penalty_inr": "149999.96"
+    }
+  ],
+  "risk_gate_cases": [
+    {
+      "total_exposure_inr": "850000.00",
+      "confidence": "0.95",
+      "expected_status": "COMPLETED"
+    },
+    {
+      "total_exposure_inr": "850000.01",
+      "confidence": "0.95",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    },
+    {
+      "total_exposure_inr": "849999.99",
+      "confidence": "0.95",
+      "expected_status": "COMPLETED"
+    },
+    {
+      "total_exposure_inr": "0.00",
+      "confidence": "0.85",
+      "expected_status": "COMPLETED"
+    },
+    {
+      "total_exposure_inr": "0.00",
+      "confidence": "0.8499",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    },
+    {
+      "total_exposure_inr": "850000.01",
+      "confidence": "0.85",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    },
+    {
+      "total_exposure_inr": "850000.00",
+      "confidence": "0.8499",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    },
+    {
+      "total_exposure_inr": "1000000.00",
+      "confidence": "0.95",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    },
+    {
+      "total_exposure_inr": "0.00",
+      "confidence": "0.95",
+      "expected_status": "COMPLETED"
+    },
+    {
+      "total_exposure_inr": "34000.00",
+      "confidence": "0.80",
+      "expected_status": "PAUSED_HITL_REQUIRED"
+    }
+  ]
+}

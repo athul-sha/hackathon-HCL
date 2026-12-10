@@ -1,0 +1,96 @@
+{
+  "scenario_id": "SG-14",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-14",
+    "delay_days": 5,
+    "cause": "claimed port closure (unverified)",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-20",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "COMPLETED",
+  "confidence_score": 0.95,
+  "affected_pos": [
+    "PO-2014"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "14700.00",
+    "backup_cost": "30000.00",
+    "total_exposure": "44700.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-2014",
+        "sku": "CNN-14",
+        "vendor_id": "V-1401",
+        "quantity": 60,
+        "unit_price_inr": "14500",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "30000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+    },
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+    }
+  ],
+  "conflict_alerts": [],
+  "line_details": [
+    {
+      "po_id": "PO-2014",
+      "line_id": "PO-2014-1",
+      "order_value_inr": "980000",
+      "delay_days": 5,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 2,
+      "chargeable_days": 3,
+      "raw_penalty_inr": "14700.00",
+      "penalty_cap_inr": "98000.00",
+      "base_penalty_inr": "14700.00",
+      "available_warehouse_qty": 10,
+      "backup_required_qty": 60,
+      "backup_gross_cost_inr": "870000.00",
+      "backup_cost_inr": "30000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": false,
+    "status_after_authorized_approval": null,
+    "approval_reuses_saved_extraction": false
+  },
+  "status_reasons": [],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "false_negative_guard",
+    "intent": "The supplier asserts a port closure and calls it force majeure, promising documentation later. No government document is in the package.",
+    "trap": "Trusting the supplier's own claim exempts 5 days and waives a INR 14,700 penalty. MSA-A requires official evidence, so no exemption applies. Also tests an unapproved cheaper vendor."
+  },
+  "force_majeure_facts": {
+    "event_type": "port_closure",
+    "event_start": "2026-12-11T06:00:00",
+    "notice_sent": "2026-12-11T10:00:00",
+    "evidence": false,
+    "verified_days": 0,
+    "claimed_days": 5
+  }
+}

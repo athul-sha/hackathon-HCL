@@ -1,0 +1,71 @@
+{
+  "scenario_id": "SG-17",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-17",
+      "po_id": "PO-2017",
+      "line_id": "PO-2017-1",
+      "shipment_id": "SHIP-17",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "HSG-17",
+      "ordered_qty": 80,
+      "unit_price_inr": "5000",
+      "order_value_inr": "400000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-25",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-17",
+      "po_id": "PO-2170",
+      "line_id": "PO-2170-1",
+      "shipment_id": "SHIP-17B",
+      "supplier_id": "SUP-C",
+      "contract_id": "MSA-C-2026",
+      "sku": "HSG-17B",
+      "ordered_qty": 15,
+      "unit_price_inr": "2500",
+      "order_value_inr": "37500",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-17",
+      "warehouse_id": "WH-01",
+      "sku": "HSG-17",
+      "on_hand_qty": 5,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-17",
+      "vendor_id": "V-1701",
+      "vendor_name": "Backup Vendor V-1701",
+      "sku": "HSG-17",
+      "available_qty": 100,
+      "unit_price_inr": "5100",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-17",
+      "vendor_id": "V-1702",
+      "vendor_name": "Backup Vendor V-1702",
+      "sku": "HSG-17",
+      "available_qty": 100,
+      "unit_price_inr": "5050",
+      "lead_time_days": 4,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scenario_id": "SG-18",
+  "title": "PO matching under realistic clutter (cancelled PO, same-SKU and same-supplier distractors)",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-18-SRC-1",
+      "path": "supplier_email.txt",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T08:00:00+05:30",
+      "mime_type": "text/plain"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-18-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-18/snapshot",
+    "faults_enabled": false
+  }
+}

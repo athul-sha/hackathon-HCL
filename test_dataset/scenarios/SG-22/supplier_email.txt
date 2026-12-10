@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-12T08:00:00+05:30
+Subject: Shipment delay update
+Shipment: SHIP-22
+Purchase orders: PO-2022
+
+Supplier SUP-A reports a 4-calendar-day delay due to carrier scheduling delay. Original delivery: 2026-12-15. Revised estimated delivery: 2026-12-19. All listed purchase orders are affected.

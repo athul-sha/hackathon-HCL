@@ -1,0 +1,21 @@
+{
+  "scenario_id": "SG-10",
+  "title": "Exposure just above the limit by paise rounding (must pause)",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-10-SRC-1",
+      "path": "supplier_notice.pdf",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T08:00:00+05:30",
+      "mime_type": "application/pdf"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-10-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-10/snapshot",
+    "faults_enabled": false
+  }
+}

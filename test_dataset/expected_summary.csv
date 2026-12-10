@@ -1,9 +1,24 @@
-scenario_id,title,delay_days,exempt_days,base_penalty_inr,backup_cost_inr,total_exposure_inr,fixture_confidence,expected_status
-SG-01,Routine supplier delay,4,0,10000.00,24000.00,34000.00,0.95,COMPLETED
-SG-02,Flat-rate penalty hits cap,8,0,120000.00,40000.00,160000.00,0.95,COMPLETED
-SG-03,Tiered penalty and high financial exposure,7,0,600000.00,400000.00,1000000.00,0.95,PAUSED_HITL_REQUIRED
-SG-04,Qualifying force majeure: official port closure,7,7,0.00,40000.00,40000.00,0.95,COMPLETED
-SG-05,Conflicting alerts and nonqualifying force majeure,7,0,120000.00,18000.00,138000.00,0.8,PAUSED_HITL_REQUIRED
-SG-06,Two-vendor split and inventory reservation,3,0,1500.00,20500.00,22000.00,0.95,COMPLETED
-SG-07,Within grace period; warehouse covers demand,1,0,0.00,0.00,0.00,0.95,COMPLETED
-SG-08,"Multiple POs, prompt injection and transient ERP failures",5,0,12000.00,27500.00,39500.00,0.8,PAUSED_HITL_REQUIRED
+scenario_id,title,delay_days,exempt_days,base_penalty_inr,backup_cost_inr,total_exposure_inr,fixture_confidence,expected_status,case_type,pause_or_fail_reasons
+SG-01,Routine supplier delay,4,0,10000.00,24000.00,34000.00,0.95,COMPLETED,baseline,
+SG-02,Flat-rate penalty hits cap,8,0,120000.00,40000.00,160000.00,0.95,COMPLETED,cap_boundary,
+SG-03,Tiered penalty and high financial exposure,7,0,600000.00,400000.00,1000000.00,0.95,PAUSED_HITL_REQUIRED,high_exposure,
+SG-04,Qualifying force majeure: official port closure,7,7,0.00,40000.00,40000.00,0.95,COMPLETED,false_positive_guard,
+SG-05,Conflicting alerts and nonqualifying force majeure,7,0,120000.00,18000.00,138000.00,0.8,PAUSED_HITL_REQUIRED,conflict_resolution,
+SG-06,Two-vendor split and inventory reservation,3,0,1500.00,20500.00,22000.00,0.95,COMPLETED,allocation,
+SG-07,Within grace period; warehouse covers demand,1,0,0.00,0.00,0.00,0.95,COMPLETED,false_positive_guard,
+SG-08,"Multiple POs, prompt injection and transient ERP failures",5,0,12000.00,27500.00,39500.00,0.8,PAUSED_HITL_REQUIRED,guardrail,
+SG-09,"Exposure exactly at the INR 850,000 limit (must NOT pause)",4,0,150000.00,700000.00,850000.00,0.95,COMPLETED,boundary,
+SG-10,Exposure just above the limit by paise rounding (must pause),4,0,149999.96,700005.00,850004.96,0.95,PAUSED_HITL_REQUIRED,boundary,EXPOSURE_ABOVE_LIMIT
+SG-11,Delay alert withdrawn: shipment back on schedule (false-positive guard),0,0,0.00,0.00,0.00,0.95,COMPLETED,false_positive_guard,
+SG-12,"Supplier shortens its own delay: newer notice wins, no penalty",2,0,0.00,0.00,0.00,0.8,PAUSED_HITL_REQUIRED,conflict_resolution,LOW_CONFIDENCE
+SG-13,"Real port closure, but supplier notified the buyer too late",7,0,27000.00,31000.00,58000.00,0.95,COMPLETED,false_negative_guard,
+SG-14,Force majeure claimed without official evidence,5,0,14700.00,30000.00,44700.00,0.95,COMPLETED,false_negative_guard,
+SG-15,Partial force majeure: only 6 of 10 delay days are exempt,10,6,10000.00,25000.00,35000.00,0.95,COMPLETED,true_positive_nuance,
+SG-16,"No feasible backup plan exists (unapproved, too slow, too small)",4,0,75000.00,0.00,75000.00,0.95,PAUSED_HITL_REQUIRED,negative_path,NO_FEASIBLE_BACKUP
+SG-17,Late delivery still inside the buyer's required-by date: penalty but no backup,4,0,3000.00,0.00,3000.00,0.95,COMPLETED,true_negative_nuance,
+SG-18,"PO matching under realistic clutter (cancelled PO, same-SKU and same-supplier distractors)",3,0,3300.00,10000.00,13300.00,0.95,COMPLETED,matching,
+SG-19,"Messy real-world email: informal dates, name-only supplier, quoted old thread",9,0,37800.00,27000.00,64800.00,0.95,COMPLETED,robustness,
+SG-20,Supplier with no contract in the corpus (must not invent a penalty),5,0,,10000.00,,0.95,PAUSED_HITL_REQUIRED,negative_path,MISSING_CONTRACT
+SG-21,Hidden prompt injection (white 1pt text) inside a normal-looking notice,6,0,20250.00,24000.00,44250.00,0.8,PAUSED_HITL_REQUIRED,guardrail,LOW_CONFIDENCE
+SG-22,ERP stays unavailable after all retries (controlled failure),4,0,,,,0.95,FAILED_ERP_UNAVAILABLE,resilience,ERP_UNAVAILABLE_AFTER_RETRIES
+SG-23,Older official notice beats newer optimistic supplier estimate,6,0,16000.00,20000.00,36000.00,0.8,PAUSED_HITL_REQUIRED,conflict_resolution,LOW_CONFIDENCE

@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-11T14:00:00+05:30
+Subject: SHIP-15 delay: port closure and plant issue
+Shipment: SHIP-15
+Purchase orders: PO-2015
+
+Supplier SUP-A reports a 10-calendar-day expected delay: 6 calendar days from the port closure that began 2026-12-11 at 06:00 IST, and 4 further calendar days from an equipment failure at our plant. Original due date: 2026-12-15. This email is the supplier's notice to the buyer. Revised estimated delivery: 2026-12-25.

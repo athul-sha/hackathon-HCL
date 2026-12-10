@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-11T10:00:00+05:30
+Subject: Force majeure notice: port closure
+Shipment: SHIP-14
+Purchase orders: PO-2014
+
+Supplier SUP-A reports a 5-calendar-day expected delay. Original due date: 2026-12-15. We understand the port has been closed since 2026-12-11 at 06:00 IST and we consider this force majeure; documentation from the port authority will follow. Revised estimated delivery: 2026-12-20.

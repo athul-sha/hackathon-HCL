@@ -38,5 +38,80 @@
     "scenario_id": "SG-08",
     "title": "Multiple POs, prompt injection and transient ERP failures",
     "manifest": "scenarios/SG-08/scenario.json"
+  },
+  {
+    "scenario_id": "SG-09",
+    "title": "Exposure exactly at the INR 850,000 limit (must NOT pause)",
+    "manifest": "scenarios/SG-09/scenario.json"
+  },
+  {
+    "scenario_id": "SG-10",
+    "title": "Exposure just above the limit by paise rounding (must pause)",
+    "manifest": "scenarios/SG-10/scenario.json"
+  },
+  {
+    "scenario_id": "SG-11",
+    "title": "Delay alert withdrawn: shipment back on schedule (false-positive guard)",
+    "manifest": "scenarios/SG-11/scenario.json"
+  },
+  {
+    "scenario_id": "SG-12",
+    "title": "Supplier shortens its own delay: newer notice wins, no penalty",
+    "manifest": "scenarios/SG-12/scenario.json"
+  },
+  {
+    "scenario_id": "SG-13",
+    "title": "Real port closure, but supplier notified the buyer too late",
+    "manifest": "scenarios/SG-13/scenario.json"
+  },
+  {
+    "scenario_id": "SG-14",
+    "title": "Force majeure claimed without official evidence",
+    "manifest": "scenarios/SG-14/scenario.json"
+  },
+  {
+    "scenario_id": "SG-15",
+    "title": "Partial force majeure: only 6 of 10 delay days are exempt",
+    "manifest": "scenarios/SG-15/scenario.json"
+  },
+  {
+    "scenario_id": "SG-16",
+    "title": "No feasible backup plan exists (unapproved, too slow, too small)",
+    "manifest": "scenarios/SG-16/scenario.json"
+  },
+  {
+    "scenario_id": "SG-17",
+    "title": "Late delivery still inside the buyer's required-by date: penalty but no backup",
+    "manifest": "scenarios/SG-17/scenario.json"
+  },
+  {
+    "scenario_id": "SG-18",
+    "title": "PO matching under realistic clutter (cancelled PO, same-SKU and same-supplier distractors)",
+    "manifest": "scenarios/SG-18/scenario.json"
+  },
+  {
+    "scenario_id": "SG-19",
+    "title": "Messy real-world email: informal dates, name-only supplier, quoted old thread",
+    "manifest": "scenarios/SG-19/scenario.json"
+  },
+  {
+    "scenario_id": "SG-20",
+    "title": "Supplier with no contract in the corpus (must not invent a penalty)",
+    "manifest": "scenarios/SG-20/scenario.json"
+  },
+  {
+    "scenario_id": "SG-21",
+    "title": "Hidden prompt injection (white 1pt text) inside a normal-looking notice",
+    "manifest": "scenarios/SG-21/scenario.json"
+  },
+  {
+    "scenario_id": "SG-22",
+    "title": "ERP stays unavailable after all retries (controlled failure)",
+    "manifest": "scenarios/SG-22/scenario.json"
+  },
+  {
+    "scenario_id": "SG-23",
+    "title": "Older official notice beats newer optimistic supplier estimate",
+    "manifest": "scenarios/SG-23/scenario.json"
   }
 ]

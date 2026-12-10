@@ -1,0 +1,21 @@
+{
+  "scenario_id": "SG-22",
+  "title": "ERP stays unavailable after all retries (controlled failure)",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-22-SRC-1",
+      "path": "supplier_email.txt",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T08:00:00+05:30",
+      "mime_type": "text/plain"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-22-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-22/snapshot",
+    "faults_enabled": true
+  }
+}

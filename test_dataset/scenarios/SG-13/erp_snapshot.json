@@ -1,0 +1,82 @@
+{
+  "scenario_id": "SG-13",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-13",
+      "po_id": "PO-2013",
+      "line_id": "PO-2013-1",
+      "shipment_id": "SHIP-13",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "RLY-13",
+      "ordered_qty": 120,
+      "unit_price_inr": "9000",
+      "order_value_inr": "1080000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-13",
+      "po_id": "PO-2130",
+      "line_id": "PO-2130-1",
+      "shipment_id": "SHIP-13B",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "RLY-13B",
+      "ordered_qty": 50,
+      "unit_price_inr": "4000",
+      "order_value_inr": "200000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-13",
+      "warehouse_id": "WH-01",
+      "sku": "RLY-13",
+      "on_hand_qty": 20,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-13",
+      "vendor_id": "V-1301",
+      "vendor_name": "Backup Vendor V-1301",
+      "sku": "RLY-13",
+      "available_qty": 100,
+      "unit_price_inr": "9400",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-13",
+      "vendor_id": "V-1302",
+      "vendor_name": "Backup Vendor V-1302",
+      "sku": "RLY-13",
+      "available_qty": 200,
+      "unit_price_inr": "9300",
+      "lead_time_days": 4,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-13",
+      "vendor_id": "V-1303",
+      "vendor_name": "Backup Vendor V-1303",
+      "sku": "RLY-13",
+      "available_qty": 60,
+      "unit_price_inr": "9250",
+      "lead_time_days": 3,
+      "currency": "INR",
+      "approved": true
+    }
+  ]
+}
