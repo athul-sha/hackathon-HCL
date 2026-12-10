@@ -1,0 +1,28 @@
+{
+  "scenario_id": "SG-13",
+  "title": "Real port closure, but supplier notified the buyer too late",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-13-SRC-1",
+      "path": "official_port_notice.pdf",
+      "authority": "government_authority",
+      "issued_at": "2026-12-09T08:00:00+05:30",
+      "mime_type": "application/pdf"
+    },
+    {
+      "source_id": "SG-13-SRC-2",
+      "path": "supplier_email.txt",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T09:00:00+05:30",
+      "mime_type": "text/plain"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-13-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-13/snapshot",
+    "faults_enabled": false
+  }
+}

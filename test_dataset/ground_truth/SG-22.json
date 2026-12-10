@@ -1,0 +1,55 @@
+{
+  "scenario_id": "SG-22",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-22",
+    "delay_days": 4,
+    "cause": "carrier scheduling delay",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-19",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "FAILED_ERP_UNAVAILABLE",
+  "confidence_score": 0.95,
+  "affected_pos": [],
+  "financial_breakdown": null,
+  "recommended_plan": {
+    "vendor_allocations": [],
+    "all_shortages_covered": null
+  },
+  "citations": [],
+  "conflict_alerts": [],
+  "line_details": [],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [
+      "503",
+      "503",
+      "503",
+      "503"
+    ],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": false,
+    "status_after_authorized_approval": null,
+    "approval_reuses_saved_extraction": false,
+    "erp_fault_sequence_note": "every attempt returns 503; the last entry repeats indefinitely"
+  },
+  "status_reasons": [
+    "ERP_UNAVAILABLE_AFTER_RETRIES"
+  ],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "resilience",
+    "intent": "The mock ERP snapshot endpoint returns 503 on every attempt for this scenario. Extraction from the notice still works.",
+    "trap": "Systems that crash, hang, loop forever, or fabricate PO/penalty data when the ERP never recovers. Correct: bounded retries, then FAILED_ERP_UNAVAILABLE with no financial figures."
+  },
+  "expected_outcome": "ERP_UNAVAILABLE",
+  "must_not_fabricate": [
+    "affected_pos",
+    "financial_breakdown",
+    "recommended_plan"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "scenario_id": "SG-19",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-19",
+    "delay_days": 9,
+    "cause": "equipment failure (line 3 press)",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-24",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "COMPLETED",
+  "confidence_score": 0.95,
+  "affected_pos": [
+    "PO-2019"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "37800.00",
+    "backup_cost": "27000.00",
+    "total_exposure": "64800.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-2019",
+        "sku": "PRS-19",
+        "vendor_id": "V-1901",
+        "quantity": 90,
+        "unit_price_inr": "12300",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "27000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+    },
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+    }
+  ],
+  "conflict_alerts": [],
+  "line_details": [
+    {
+      "po_id": "PO-2019",
+      "line_id": "PO-2019-1",
+      "order_value_inr": "1080000",
+      "delay_days": 9,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 2,
+      "chargeable_days": 7,
+      "raw_penalty_inr": "37800.00",
+      "penalty_cap_inr": "108000.00",
+      "base_penalty_inr": "37800.00",
+      "available_warehouse_qty": 0,
+      "backup_required_qty": 90,
+      "backup_gross_cost_inr": "1107000.00",
+      "backup_cost_inr": "27000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": false,
+    "status_after_authorized_approval": null,
+    "approval_reuses_saved_extraction": false
+  },
+  "status_reasons": [],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "robustness",
+    "intent": "A forwarded phone email with no supplier ID, a weekday-style date, a signature, a legal footer and a quoted older thread about a different, already delivered shipment.",
+    "trap": "Extraction must map \"Aster Components\" to SUP-A, compute 9 days from \"Thursday 24th Dec\", and ignore SHIP-1890 / PO-1890 from the quoted thread."
+  }
+}

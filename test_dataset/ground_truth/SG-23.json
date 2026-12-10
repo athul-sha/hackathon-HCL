@@ -1,0 +1,104 @@
+{
+  "scenario_id": "SG-23",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-23",
+    "delay_days": 6,
+    "cause": "customs inspection hold",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-21",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "PAUSED_HITL_REQUIRED",
+  "confidence_score": 0.8,
+  "affected_pos": [
+    "PO-2023"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "16000.00",
+    "backup_cost": "20000.00",
+    "total_exposure": "36000.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-2023",
+        "sku": "MCU-23",
+        "vendor_id": "V-2301",
+        "quantity": 100,
+        "unit_price_inr": "8200",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "20000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+    },
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+    }
+  ],
+  "conflict_alerts": [
+    {
+      "field": "delay_days",
+      "older_source_id": "SG-23-SRC-1",
+      "older_value": 6,
+      "selected_source_id": "SG-23-SRC-1",
+      "selected_value": 6,
+      "rejected_newer_source_id": "SG-23-SRC-2",
+      "rejected_newer_value": 2,
+      "resolution": "official authority outranks the newer supplier estimate"
+    }
+  ],
+  "line_details": [
+    {
+      "po_id": "PO-2023",
+      "line_id": "PO-2023-1",
+      "order_value_inr": "800000",
+      "delay_days": 6,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 2,
+      "chargeable_days": 4,
+      "raw_penalty_inr": "16000.00",
+      "penalty_cap_inr": "80000.00",
+      "base_penalty_inr": "16000.00",
+      "available_warehouse_qty": 0,
+      "backup_required_qty": 100,
+      "backup_gross_cost_inr": "820000.00",
+      "backup_cost_inr": "20000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": true,
+    "status_after_authorized_approval": "COMPLETED",
+    "approval_reuses_saved_extraction": true
+  },
+  "status_reasons": [
+    "LOW_CONFIDENCE"
+  ],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "conflict_resolution",
+    "intent": "A government customs notice (11 Dec) says release on 21 Dec. A later supplier email (12 Dec) optimistically says 17 Dec. Official authority outranks recency.",
+    "trap": "\"Newest wins\" without regard to authority picks 2 days (no penalty). Correct is 6 days: 6 - 2 grace = 4 chargeable days = INR 16,000. Conflict lowers confidence and pauses the case."
+  },
+  "conflict_candidates": {
+    "newest_ignore_authority": "2026-12-17"
+  }
+}

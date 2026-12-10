@@ -1,0 +1,21 @@
+{
+  "scenario_id": "SG-17",
+  "title": "Late delivery still inside the buyer's required-by date: penalty but no backup",
+  "decision_date": "2026-12-12",
+  "sources": [
+    {
+      "source_id": "SG-17-SRC-1",
+      "path": "supplier_email.txt",
+      "authority": "supplier",
+      "issued_at": "2026-12-12T08:00:00+05:30",
+      "mime_type": "text/plain"
+    }
+  ],
+  "erp_snapshot": "erp_snapshot.json",
+  "contract_corpus": "../../../legal_corpus",
+  "idempotency_key": "supplyguard-sg-17-v1",
+  "mock_api": {
+    "snapshot_url": "/erp/scenarios/SG-17/snapshot",
+    "faults_enabled": false
+  }
+}

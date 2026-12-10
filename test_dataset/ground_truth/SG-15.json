@@ -1,0 +1,96 @@
+{
+  "scenario_id": "SG-15",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-15",
+    "delay_days": 10,
+    "cause": "port closure (6 days) plus equipment failure (4 days)",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-25",
+    "force_majeure_applies": true,
+    "force_majeure_exempt_days": 6,
+    "disruption_detected": true
+  },
+  "status": "COMPLETED",
+  "confidence_score": 0.95,
+  "affected_pos": [
+    "PO-2015"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "10000.00",
+    "backup_cost": "25000.00",
+    "total_exposure": "35000.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-2015",
+        "sku": "GBX-15",
+        "vendor_id": "V-1501",
+        "quantity": 50,
+        "unit_price_inr": "20500",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "25000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+    },
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+    }
+  ],
+  "conflict_alerts": [],
+  "line_details": [
+    {
+      "po_id": "PO-2015",
+      "line_id": "PO-2015-1",
+      "order_value_inr": "1000000",
+      "delay_days": 10,
+      "force_majeure_exempt_days": 6,
+      "grace_days": 2,
+      "chargeable_days": 2,
+      "raw_penalty_inr": "10000.00",
+      "penalty_cap_inr": "100000.00",
+      "base_penalty_inr": "10000.00",
+      "available_warehouse_qty": 0,
+      "backup_required_qty": 50,
+      "backup_gross_cost_inr": "1025000.00",
+      "backup_cost_inr": "25000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": false,
+    "status_after_authorized_approval": null,
+    "approval_reuses_saved_extraction": false
+  },
+  "status_reasons": [],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "true_positive_nuance",
+    "intent": "A qualifying port closure explains 6 days; a separate plant equipment failure explains the other 4. Only the 6 verified days are exempt.",
+    "trap": "All-or-nothing handling either waives the whole penalty (INR 0) or ignores the exemption (INR 40,000). Correct result: 10 - 6 - 2 grace = 2 chargeable days = INR 10,000."
+  },
+  "force_majeure_facts": {
+    "event_type": "port_closure",
+    "event_start": "2026-12-11T06:00:00",
+    "notice_sent": "2026-12-11T14:00:00",
+    "evidence": true,
+    "verified_days": 6,
+    "claimed_days": 6
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "scenario_id": "SG-12",
+  "expected_extraction": {
+    "supplier_id": "SUP-A",
+    "shipment_id": "SHIP-12",
+    "delay_days": 2,
+    "cause": "carrier breakdown",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-17",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "PAUSED_HITL_REQUIRED",
+  "confidence_score": 0.8,
+  "affected_pos": [
+    "PO-2012"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "0.00",
+    "backup_cost": "0.00",
+    "total_exposure": "0.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 2 calendar days, liquidated damages are 0.50% of the affected purchase order line value per chargeable calendar day, capped at 10% of that line value."
+    },
+    {
+      "doc_name": "MSA_A_Aster_Components.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-authority-confirmed port closure or natural disaster qualifies only if the supplier notifies the buyer within 48 hours of the event and supplies official evidence. All verified disruption delay days covered by the qualifying event are exempt from liquidated damages. Ordinary traffic, equipment failure and routine transport delays do not qualify."
+    }
+  ],
+  "conflict_alerts": [
+    {
+      "field": "delay_days",
+      "older_source_id": "SG-12-SRC-1",
+      "older_value": 6,
+      "selected_source_id": "SG-12-SRC-2",
+      "selected_value": 2,
+      "resolution": "newer notice overrides older notice from the same authority level"
+    }
+  ],
+  "line_details": [
+    {
+      "po_id": "PO-2012",
+      "line_id": "PO-2012-1",
+      "order_value_inr": "540000",
+      "delay_days": 2,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 2,
+      "chargeable_days": 0,
+      "raw_penalty_inr": "0.00",
+      "penalty_cap_inr": "54000.00",
+      "base_penalty_inr": "0.00",
+      "available_warehouse_qty": 70,
+      "backup_required_qty": 0,
+      "backup_gross_cost_inr": "0.00",
+      "backup_cost_inr": "0.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": true,
+    "status_after_authorized_approval": "COMPLETED",
+    "approval_reuses_saved_extraction": true
+  },
+  "status_reasons": [
+    "LOW_CONFIDENCE"
+  ],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "conflict_resolution",
+    "intent": "An 11 Dec email reports a 6-day delay; a later 12 Dec notice corrects it to 2 days. Equal authority, so the newer one wins.",
+    "trap": "Taking the first notice or the largest delay charges a penalty that does not exist. After correction the delay is inside the 2-day grace period and stock covers demand. The conflict still lowers confidence and pauses the case."
+  },
+  "conflict_candidates": {
+    "first_notice": "2026-12-21",
+    "max_delay": "2026-12-21"
+  }
+}

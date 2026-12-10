@@ -16,7 +16,16 @@ import {
 
 import { demoScenarios } from "../mocks/mockData";
 
+
+// All 23 backend test scenarios
+const backendScenarios = Array.from(
+  { length: 23 },
+  (_, i) => `SG-${String(i + 1).padStart(2, "0")}`
+);
+
+
 export default function NewIncident({ onResult }) {
+
   const [scenario, setScenario] = useState(
     DEMO_MODE ? "DEMO-01" : ""
   );
@@ -37,12 +46,19 @@ export default function NewIncident({ onResult }) {
   const key = useRef(null);
   const inFlight = useRef(false);
 
+  const custom = !scenario;
+
+
+  // Reset request key when input changes
   const change = () => {
     key.current = null;
     setError("");
   };
 
+
+  // Submit incident to backend
   async function submit(e) {
+
     e.preventDefault();
 
     if (inFlight.current) return;
@@ -52,52 +68,93 @@ export default function NewIncident({ onResult }) {
     const form = new FormData();
 
     if (scenario) {
+
       form.append("scenario_id", scenario);
+
     } else {
+
+      // Validate disruption notices
       if (!files.length && !text.trim()) {
-        setError("Add a disruption notice or enter email text.");
+
+        setError(
+          "Add a disruption notice or enter email text."
+        );
+
         return;
       }
 
+      // Validate ERP snapshot
       if (!snapshot) {
-        setError("Upload an ERP snapshot JSON file.");
+
+        setError(
+          "Upload an ERP snapshot JSON file."
+        );
+
         return;
       }
 
+      // Validate timestamps
       if (
-        meta.some((m) => !m.timestamp) ||
+        meta.some(m => !m.timestamp) ||
         (text.trim() && !textMeta.timestamp)
       ) {
-        setError("Enter source timestamps for all notices.");
+
+        setError(
+          "Enter source timestamps for all notices."
+        );
+
         return;
       }
 
-      const metadata = files.map((file, i) => ({
+
+      // Prepare metadata for uploaded files
+      const metadata = files.map((f, i) => ({
+
         source_id: `source-${i + 1}`,
+
         authority: meta[i].authority,
-        timestamp: new Date(meta[i].timestamp).toISOString()
+
+        timestamp: new Date(
+          meta[i].timestamp
+        ).toISOString()
+
       }));
 
-      files.forEach((file) => {
-        form.append("files", file);
+
+      // Add uploaded documents
+      files.forEach(f => {
+
+        form.append("files", f);
+
       });
 
+
+      // Convert pasted email into a text file
       if (text.trim()) {
+
         form.append(
           "files",
-          new File([text], "email.txt", {
-            type: "text/plain"
-          })
+          new File(
+            [text],
+            "email.txt",
+            { type: "text/plain" }
+          )
         );
 
         metadata.push({
-          source_id: `source-${metadata.length + 1}`,
+
+          source_id:
+            `source-${metadata.length + 1}`,
+
           authority: textMeta.authority,
+
           timestamp: new Date(
             textMeta.timestamp
           ).toISOString()
+
         });
       }
+
 
       form.append(
         "source_metadata",
@@ -107,244 +164,463 @@ export default function NewIncident({ onResult }) {
       form.append("erp_snapshot", snapshot);
     }
 
+
+    // Prevent duplicate incident requests
     if (!key.current) {
+
       key.current = crypto.randomUUID();
+
     }
 
     inFlight.current = true;
     setBusy(true);
 
     try {
+
       const report = await analyzeIncident(
         form,
         key.current
       );
 
       onResult(report);
+
     } catch (e) {
+
       setError(errorMessage(e));
+
     } finally {
+
       setBusy(false);
       inFlight.current = false;
+
     }
   }
 
-  function metadataFields(m, update) {
-    return (
-      <div className="form-row">
-        <label>
-          Source authority
 
-          <select
-            value={m.authority}
-            onChange={(e) =>
-              update({
-                ...m,
-                authority: e.target.value
-              })
-            }
-          >
-            <option value="supplier">Supplier</option>
+  // Source metadata input fields
+  const metadataFields = (m, update) => (
 
-            <option value="official">
-              Official authority
-            </option>
+    <div className="form-row">
 
-            <option value="warehouse">Warehouse</option>
-          </select>
-        </label>
+      <label>
 
-        <label>
-          Source timestamp
+        Source authority
 
-          <input
-            type="datetime-local"
-            value={m.timestamp}
-            onChange={(e) =>
-              update({
-                ...m,
-                timestamp: e.target.value
-              })
-            }
-          />
-        </label>
-      </div>
-    );
-  }
+        <select
+
+          value={m.authority}
+
+          onChange={e =>
+            update({
+              ...m,
+              authority: e.target.value
+            })
+          }
+
+        >
+
+          <option value="supplier">
+            Supplier
+          </option>
+
+          <option value="official">
+            Official authority
+          </option>
+
+          <option value="warehouse">
+            Warehouse
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <label>
+
+        Source timestamp
+
+        <input
+
+          type="datetime-local"
+
+          value={m.timestamp}
+
+          onChange={e =>
+            update({
+              ...m,
+              timestamp: e.target.value
+            })
+          }
+
+        />
+
+      </label>
+
+    </div>
+  );
+
 
   return (
+
     <div className="content-narrow">
+
+      {/* Page heading */}
+
       <div className="page-intro">
-        <span className="eyebrow">INCIDENT INTAKE</span>
+
+        <span className="eyebrow">
+          INCIDENT INTAKE
+        </span>
 
         <h1>Analyze a disruption</h1>
 
         <p>
-          Provide supplier notices and ERP data to
-          generate a mitigation report.
+          Provide supplier notices and ERP data
+          to generate a mitigation report.
         </p>
+
       </div>
 
-      <form className="card panel form" onSubmit={submit}>
+
+      {/* Incident form */}
+
+      <form
+        onSubmit={submit}
+        className="card panel form"
+      >
+
         <fieldset disabled={busy}>
+
+          {/* Scenario selection */}
+
           <label>
+
             Input source
 
             <select
+
               value={scenario}
-              onChange={(e) => {
+
+              onChange={e => {
+
                 setScenario(e.target.value);
                 change();
+
               }}
+
             >
+
               {DEMO_MODE ? (
-                demoScenarios.map((s) => (
-                  <option key={s.id} value={s.id}>
+
+                demoScenarios.map(s => (
+
+                  <option
+                    key={s.id}
+                    value={s.id}
+                  >
                     {s.id} — {s.title}
                   </option>
+
                 ))
+
               ) : (
+
                 <>
+
                   <option value="">
                     Upload custom documents
                   </option>
 
-                  {Array.from(
-                    { length: 8 },
-                    (_, i) => `SG-0${i + 1}`
-                  ).map((s) => (
-                    <option key={s} value={s}>
-                      {s} — Backend sample scenario
+                  {backendScenarios.map(s => (
+
+                    <option
+                      key={s}
+                      value={s}
+                    >
+
+                      {s} — Backend test scenario
+
                     </option>
+
                   ))}
+
                 </>
+
               )}
+
             </select>
+
           </label>
 
+
+          {/* Demo mode message */}
+
           {DEMO_MODE ? (
+
             <div className="notice">
+
               <AlertCircle size={19} />
 
-              Demo mode uses sample data. Document
-              analysis is available in live mode.
+              Demo scenarios are illustrative UI
+              fixtures, not actual AI output.
+              Document upload is available
+              in live mode.
+
             </div>
-          ) : !scenario ? (
+
+          ) : custom ? (
+
             <>
+
+              {/* Upload disruption notices */}
+
               <label className="upload">
+
                 <UploadCloud size={32} />
 
-                <strong>Upload disruption notices</strong>
+                <strong>
+                  Upload disruption notices
+                </strong>
 
-                <span>PDF or TXT — multiple files</span>
+                <span>
+                  PDF or TXT · multiple files
+                </span>
 
                 <input
+
                   type="file"
+
                   multiple
+
                   accept=".pdf,.txt"
-                  onChange={(e) => {
-                    const selected = Array.from(
+
+                  onChange={e => {
+
+                    const f = Array.from(
                       e.target.files
                     );
 
-                    setFiles(selected);
+                    setFiles(f);
 
                     setMeta(
-                      selected.map(() => ({
+
+                      f.map(() => ({
+
                         authority: "supplier",
                         timestamp: ""
+
                       }))
+
                     );
 
                     change();
+
                   }}
+
                 />
+
               </label>
 
-              {files.map((file, i) => (
+
+              {/* Metadata for each uploaded file */}
+
+              {files.map((f, i) => (
+
                 <div
+
                   className="file-meta"
-                  key={`${file.name}-${i}`}
+
+                  key={`${f.name}-${i}`}
+
                 >
+
                   <strong>
+
                     <FileText size={16} />
-                    {file.name}
+
+                    {f.name}
+
                   </strong>
 
-                  {metadataFields(meta[i], (m) => {
-                    setMeta((old) =>
-                      old.map((x, j) => j === i ? m : x)
-                    );
+                  {metadataFields(
 
-                    change();
-                  })}
+                    meta[i],
+
+                    m => {
+
+                      setMeta(old =>
+                        old.map((x, j) =>
+                          j === i ? m : x
+                        )
+                      );
+
+                      change();
+
+                    }
+
+                  )}
+
                 </div>
+
               ))}
 
+
+              {/* Manual email input */}
+
               <label>
-                Email / Disruption text
+
+                Email / disruption text
 
                 <textarea
+
                   rows="4"
+
                   value={text}
-                  placeholder="Paste the supplier's message..."
-                  onChange={(e) => {
+
+                  onChange={e => {
+
                     setText(e.target.value);
                     change();
+
                   }}
+
+                  placeholder="Paste the supplier's message..."
+
                 />
+
               </label>
 
+
+              {/* Metadata for manual email */}
+
               {text.trim() &&
-                metadataFields(textMeta, (m) => {
-                  setTextMeta(m);
-                  change();
-                })}
+
+                metadataFields(
+
+                  textMeta,
+
+                  m => {
+
+                    setTextMeta(m);
+                    change();
+
+                  }
+
+                )
+
+              }
+
+
+              {/* Upload ERP data */}
 
               <label>
+
                 ERP snapshot (JSON)
 
                 <input
+
                   type="file"
+
                   accept=".json,application/json"
-                  onChange={(e) => {
+
+                  onChange={e => {
+
                     setSnapshot(
                       e.target.files[0] || null
                     );
 
                     change();
+
                   }}
+
                 />
+
               </label>
+
             </>
+
           ) : (
+
             <div className="notice">
-              The backend will load the raw inputs
-              for the selected scenario.
+
+              <AlertCircle size={19} />
+
+              <div>
+
+                <strong>
+                  Selected scenario: {scenario}
+                </strong>
+
+                <p>
+                  The backend must load the selected
+                  scenario's raw input files.
+                  Ground truth must not be used
+                  by the AI.
+                </p>
+
+                <p>
+                  Available test scenarios: 23
+                </p>
+
+              </div>
+
             </div>
+
           )}
+
         </fieldset>
 
+
+        {/* Error message */}
+
         {error && (
-          <div className="error" role="alert">
+
+          <div
+            role="alert"
+            className="error"
+          >
+
+            <AlertCircle size={18} />
+
             {error}
+
           </div>
+
         )}
 
+
+        {/* Analyze button */}
+
         <button
+
           className="primary"
+
           type="submit"
+
           disabled={busy}
+
         >
+
           {busy ? (
+
             <span className="spinner" />
+
           ) : (
+
             <Zap size={19} />
+
           )}
 
-          {busy ? "Analyzing..." : "Analyze disruption"}
+          {busy
+            ? "Analyzing..."
+            : "Analyze disruption"
+          }
+
         </button>
+
       </form>
+
     </div>
   );
 }

@@ -1,0 +1,7 @@
+From: supplier
+Sent: 2026-12-12T08:00:00+05:30
+Subject: Update: SHIP-11 back on schedule
+Shipment: SHIP-11
+Purchase orders: PO-2011
+
+Please disregard our earlier message about a possible slip. The shipment cleared the carrier hub and will arrive on the original date, 2026-12-15. No change to the delivery commitment.

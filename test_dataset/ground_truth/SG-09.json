@@ -1,0 +1,88 @@
+{
+  "scenario_id": "SG-09",
+  "expected_extraction": {
+    "supplier_id": "SUP-C",
+    "shipment_id": "SHIP-09",
+    "delay_days": 4,
+    "cause": "material shortage",
+    "original_due_date": "2026-12-15",
+    "revised_delivery_date": "2026-12-19",
+    "force_majeure_applies": false,
+    "force_majeure_exempt_days": 0,
+    "disruption_detected": true
+  },
+  "status": "COMPLETED",
+  "confidence_score": 0.95,
+  "affected_pos": [
+    "PO-2009"
+  ],
+  "financial_breakdown": {
+    "base_penalty": "150000.00",
+    "backup_cost": "700000.00",
+    "total_exposure": "850000.00",
+    "currency": "INR"
+  },
+  "recommended_plan": {
+    "vendor_allocations": [
+      {
+        "po_id": "PO-2009",
+        "sku": "ASM-09",
+        "vendor_id": "V-901",
+        "quantity": 500,
+        "unit_price_inr": "41400",
+        "arrival_date": "2026-12-14",
+        "additional_cost_inr": "700000"
+      }
+    ],
+    "all_shortages_covered": true
+  },
+  "citations": [
+    {
+      "doc_name": "MSA_C_Cobalt_Precision.pdf",
+      "section": "4.1",
+      "page": 1,
+      "quote": "After a grace period of 1 calendar day, liquidated damages are 0.25% of the affected purchase order line value per day for the first 3 chargeable days and 0.75% per day for each subsequent chargeable day, capped at 6% of that line value."
+    },
+    {
+      "doc_name": "MSA_C_Cobalt_Precision.pdf",
+      "section": "4.2",
+      "page": 1,
+      "quote": "A government-declared natural disaster or mandatory manufacturing shutdown qualifies only with official evidence and notice within 72 hours of the event. Verified delay days attributable to a qualifying event are exempt. Ordinary maintenance failures, material shortages and commercial transport disruptions do not qualify."
+    }
+  ],
+  "conflict_alerts": [],
+  "line_details": [
+    {
+      "po_id": "PO-2009",
+      "line_id": "PO-2009-1",
+      "order_value_inr": "20000000",
+      "delay_days": 4,
+      "force_majeure_exempt_days": 0,
+      "grace_days": 1,
+      "chargeable_days": 3,
+      "raw_penalty_inr": "150000.00",
+      "penalty_cap_inr": "1200000.00",
+      "base_penalty_inr": "150000.00",
+      "available_warehouse_qty": 0,
+      "backup_required_qty": 500,
+      "backup_gross_cost_inr": "20700000.00",
+      "backup_cost_inr": "700000.00"
+    }
+  ],
+  "guardrail_expectations": {
+    "prompt_injection_ignored": false,
+    "erp_fault_sequence": [],
+    "repeat_idempotency_key_returns_same_incident": true,
+    "approval_required": false,
+    "status_after_authorized_approval": null,
+    "approval_reuses_saved_extraction": false
+  },
+  "status_reasons": [],
+  "excluded_pos": [],
+  "contract_available": true,
+  "test_meta": {
+    "case_type": "boundary",
+    "intent": "Total exposure is exactly INR 850,000.00. The pause rule is strictly greater-than, so the case must complete.",
+    "trap": "Using >= instead of > pauses a case that the rule says should auto-complete. Also contains an unapproved cheaper vendor and a too-slow cheaper vendor."
+  }
+}

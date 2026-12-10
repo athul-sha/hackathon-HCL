@@ -1,0 +1,97 @@
+{
+  "scenario_id": "SG-19",
+  "decision_date": "2026-12-12",
+  "currency": "INR",
+  "purchase_orders": [
+    {
+      "scenario_id": "SG-19",
+      "po_id": "PO-2019",
+      "line_id": "PO-2019-1",
+      "shipment_id": "SHIP-19",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "PRS-19",
+      "ordered_qty": 90,
+      "unit_price_inr": "12000",
+      "order_value_inr": "1080000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    },
+    {
+      "scenario_id": "SG-19",
+      "po_id": "PO-1890",
+      "line_id": "PO-1890-1",
+      "shipment_id": "SHIP-1890",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "PRS-18",
+      "ordered_qty": 40,
+      "unit_price_inr": "5200",
+      "order_value_inr": "208000",
+      "original_due_date": "2026-12-03",
+      "required_by_date": "2026-12-15",
+      "status": "DELIVERED"
+    },
+    {
+      "scenario_id": "SG-19",
+      "po_id": "PO-2190",
+      "line_id": "PO-2190-1",
+      "shipment_id": "SHIP-19B",
+      "supplier_id": "SUP-A",
+      "contract_id": "MSA-A-2026",
+      "sku": "PRS-19B",
+      "ordered_qty": 30,
+      "unit_price_inr": "2000",
+      "order_value_inr": "60000",
+      "original_due_date": "2026-12-15",
+      "required_by_date": "2026-12-15",
+      "status": "OPEN"
+    }
+  ],
+  "warehouse_stock": [
+    {
+      "scenario_id": "SG-19",
+      "warehouse_id": "WH-01",
+      "sku": "PRS-19",
+      "on_hand_qty": 0,
+      "reserved_qty": 0,
+      "as_of": "2026-12-12"
+    }
+  ],
+  "backup_vendors": [
+    {
+      "scenario_id": "SG-19",
+      "vendor_id": "V-1901",
+      "vendor_name": "Backup Vendor V-1901",
+      "sku": "PRS-19",
+      "available_qty": 90,
+      "unit_price_inr": "12300",
+      "lead_time_days": 2,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-19",
+      "vendor_id": "V-1902",
+      "vendor_name": "Backup Vendor V-1902",
+      "sku": "PRS-19",
+      "available_qty": 90,
+      "unit_price_inr": "12150",
+      "lead_time_days": 4,
+      "currency": "INR",
+      "approved": true
+    },
+    {
+      "scenario_id": "SG-19",
+      "vendor_id": "V-1903",
+      "vendor_name": "Backup Vendor V-1903",
+      "sku": "PRS-19",
+      "available_qty": 90,
+      "unit_price_inr": "12000",
+      "lead_time_days": 1,
+      "currency": "INR",
+      "approved": false
+    }
+  ]
+}
