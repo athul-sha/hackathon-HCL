@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+aiosqlite
+python-multipart
+httpx
+python-dotenv
+tenacity
+pypdf

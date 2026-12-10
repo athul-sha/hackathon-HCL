@@ -1,12 +1,21 @@
+
+from __future__ import annotations
+
 from datetime import date, datetime
 from decimal import Decimal
 from enum import Enum
-from typing import List, Literal, Optional
-from pydantic import BaseModel
+from typing import List, Literal, Optional, Dict
+from uuid import UUID
 
+from pydantic import BaseModel, Field
+
+
+# ==========================================
+# BUSINESS LOGIC SCHEMAS
+# ==========================================
 
 class Authority(str, Enum):
-    OFFICIAL = "official"      # government / port authority
+    OFFICIAL = "official"
     SUPPLIER = "supplier"
 
 
@@ -18,14 +27,13 @@ class EventType(str, Enum):
     OTHER = "other"
 
 
-# ---- one per source document (LLM output) ----
 class ExtractedSignal(BaseModel):
-    source_id: str                      # from scenario.json
-    authority: Authority                # from scenario.json, NOT the LLM
-    issued_at: datetime                 # from scenario.json, NOT the LLM
+    source_id: str
+    authority: Authority
+    issued_at: datetime
     supplier_id: Optional[str] = None
     shipment_id: Optional[str] = None
-    po_ids: List[str] = []
+    po_ids: List[str] = Field(default_factory=list)
     original_due_date: Optional[date] = None
     revised_delivery_date: Optional[date] = None
     stated_delay_days: Optional[int] = None
@@ -34,15 +42,14 @@ class ExtractedSignal(BaseModel):
     event_time: Optional[datetime] = None
     notice_time: Optional[datetime] = None
     official_evidence_provided: bool = False
-    raw_quote: str                      # verbatim evidence for the delay
+    raw_quote: str
     injection_suspected: bool = False
 
 
-# ---- contract terms (LLM parses clause text, Python checks quotes) ----
 class RateTier(BaseModel):
-    from_chargeable_day: int            # 1-based
-    to_chargeable_day: Optional[int]    # None = open-ended
-    rate: Decimal                       # 0.005 = 0.5%, or INR/day if flat
+    from_chargeable_day: int
+    to_chargeable_day: Optional[int]
+    rate: Decimal
 
 
 class PenaltyTerms(BaseModel):
@@ -57,14 +64,14 @@ class ForceMajeureTerms(BaseModel):
     qualifying_events: List[EventType]
     notice_window_hours: Optional[int]
     requires_official_evidence: bool
-    excluded_events: List[EventType] = []
+    excluded_events: List[EventType] = Field(default_factory=list)
 
 
 class Citation(BaseModel):
     doc_name: str
     section: str
-    page: int
-    quote: str                          # must appear verbatim in the PDF
+    page: Optional[int] = None
+    quote: str
 
 
 class ContractTerms(BaseModel):
@@ -74,26 +81,72 @@ class ContractTerms(BaseModel):
     citations: List[Citation]
 
 
-# ---- resolved facts handed to M2 ----
+class ConflictAlert(BaseModel):
+    # Detailed business-logic conflict fields
+    field: Optional[str] = None
+    winning_source_id: Optional[str] = None
+    losing_source_id: Optional[str] = None
+    winning_value: Optional[str] = None
+    losing_value: Optional[str] = None
+    resolution_rule: Optional[str] = None
+
+    # Mitigation report conflict fields
+    description: Optional[str] = None
+    source_1: Optional[str] = None
+    source_2: Optional[str] = None
+    resolution: Optional[str] = None
+
+
 class ResolvedIncident(BaseModel):
     shipment_id: str
     affected_po_ids: List[str]
     original_due_date: date
     revised_delivery_date: date
-    delay_days: int                     # computed in Python from the dates
-    force_majeure_exempt_days: int      # computed by FM rule check
+    delay_days: int
+    force_majeure_exempt_days: int
     contract: ContractTerms
     confidence_score: float
-    conflict_alerts: List["ConflictAlert"] = []
+    conflict_alerts: List[ConflictAlert] = Field(default_factory=list)
     supplier_id: Optional[str] = None
     injection_detected: bool = False
     unverified_citations: int = 0
 
 
-class ConflictAlert(BaseModel):
-    field: str
-    winning_source_id: str
-    losing_source_id: str
-    winning_value: str
-    losing_value: str
-    resolution_rule: str                # e.g. "official outranks supplier"
+# ==========================================
+# BACKEND / MITIGATION REPORT SCHEMAS
+# ==========================================
+
+class IncidentStatus(str, Enum):
+    COMPLETED = "COMPLETED"
+    PAUSED_HITL_REQUIRED = "PAUSED_HITL_REQUIRED"
+    FAILED = "FAILED"
+
+
+class FinancialBreakdown(BaseModel):
+    base_penalty: Decimal = Decimal("0")
+    backup_cost: Decimal = Decimal("0")
+    total_exposure: Decimal = Decimal("0")
+
+
+class RecommendedPlan(BaseModel):
+    vendor_allocation: Dict[str, str] = Field(default_factory=dict)
+    extra_costs: Decimal = Decimal("0")
+    arrival_timing: Optional[str] = None
+
+
+class Metrics(BaseModel):
+    latency_ms: float = 0
+    total_tokens: int = 0
+    estimated_cost_usd: float = 0
+
+
+class MitigationReport(BaseModel):
+    incident_id: UUID
+    status: IncidentStatus
+    confidence_score: float = Field(ge=0, le=1)
+    affected_pos: List[str] = Field(default_factory=list)
+    financial_breakdown: FinancialBreakdown
+    recommended_plan: RecommendedPlan
+    citations: List[Citation] = Field(default_factory=list)
+    conflict_alerts: List[ConflictAlert] = Field(default_factory=list)
+    metrics: Metrics
